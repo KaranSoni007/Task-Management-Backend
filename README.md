@@ -44,7 +44,7 @@ Task Management/
 │   │   └── security.py      # Password hashing, JWT creation, and get_current_user dependency
 │   ├── db/
 │   │   ├── base.py          # SQLAlchemy declarative Base
-│   │   └── database.py      # Async engine, session factory, get_db, and test_db
+│   │   └── database.py      # Async engine, session factory, get_db
 │   ├── models/
 │   │   ├── tasks.py         # Task SQLAlchemy model
 │   │   └── users.py         # User SQLAlchemy model

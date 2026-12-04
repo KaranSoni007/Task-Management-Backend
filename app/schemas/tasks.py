@@ -19,12 +19,6 @@ class TaskResponse(BaseModel):
 
 
 class TaskUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1, max_length=20)
-    description: str | None = None
-    is_completed: bool | None = None
-
-
-class TaskReplace(BaseModel):
     title: str = Field(min_length=1, max_length=20)
     description: str | None = None
     is_completed: bool
