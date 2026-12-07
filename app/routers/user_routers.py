@@ -3,8 +3,8 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import create_access_token, get_current_user
 from app.db.database import get_db
-from app.models.users import User
-from app.schemas.users import TokenResponse, UserCreate, UserResponse
+from app.models.user_models import User
+from app.schemas.user_schemas import TokenResponse, UserCreate, UserResponse
 from app.services import user_services
 
 router = APIRouter()

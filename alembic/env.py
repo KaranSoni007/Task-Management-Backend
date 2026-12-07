@@ -1,6 +1,6 @@
 from app.db.base import Base
-from app.models.users import User
-from app.models.tasks import Task
+from app.models.user_models import User
+from app.models.task_models import Task
 import asyncio
 from logging.config import fileConfig
 import os

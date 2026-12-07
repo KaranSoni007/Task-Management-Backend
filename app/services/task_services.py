@@ -1,7 +1,7 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.models.tasks import Task
-from app.schemas.tasks import TaskCreate, TaskUpdate
+from app.models.task_models import Task
+from app.schemas.task_schemas import TaskCreate, TaskUpdate
 
 
 async def get_tasks(db: AsyncSession, user_id: int):

@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.routers import tasks, users
+from app.routers import task_routers, user_routers
 
 
 app = FastAPI()
@@ -8,5 +8,5 @@ app = FastAPI()
 async def home():
     return {"message": "Server is running..."}
 
-app.include_router(tasks.router, prefix="/tasks", tags=["tasks"])
-app.include_router(users.router, prefix="/users", tags=["users"])
+app.include_router(task_routers.router, prefix="/tasks", tags=["tasks"])
+app.include_router(user_routers.router, prefix="/users", tags=["users"])
