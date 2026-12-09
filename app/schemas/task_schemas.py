@@ -1,8 +1,11 @@
-from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class TaskCreate(BaseModel):
+    # Strip whitespace before enforcing length bounds to reject blank titles.
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     title: str = Field(min_length=1, max_length=20)
     description: str | None = None
     is_completed: bool = False
@@ -19,6 +22,8 @@ class TaskResponse(BaseModel):
 
 
 class TaskUpdate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     title: str = Field(min_length=1, max_length=20)
     description: str | None = None
     is_completed: bool

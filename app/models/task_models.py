@@ -11,7 +11,7 @@ class Task(Base):
     user_id = Column(
         Integer,
         ForeignKey("users.user_id", ondelete="CASCADE"),
-        nullable=True,
+        nullable=True,  # Kept nullable for legacy anonymous rows; API routes always scope to current_user.
         index=True,
     )
     title = Column(String(20), nullable=False)

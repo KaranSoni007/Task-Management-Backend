@@ -45,9 +45,7 @@ async def update_task(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    task = await task_services.update_task(
-        db, task_id, current_user.user_id, task_data
-    )
+    task = await task_services.update_task(db, task_id, current_user.user_id, task_data)
     if task is None:
         raise HTTPException(status_code=404, detail="Task not found")
     return task
